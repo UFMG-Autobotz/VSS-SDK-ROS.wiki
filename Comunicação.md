@@ -1,0 +1,1 @@
+A comunicação entre os módulos é feita via ROS. É utilizado o modulo interface.
