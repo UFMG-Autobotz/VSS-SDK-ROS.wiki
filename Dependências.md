@@ -1,5 +1,5 @@
 # Dependências
-[Dependências do VSS-SDK original](https://sirlab.github.io/VSS-SDK/install.html)
+[Dependências do VSS-SDK original](https://sirlab.github.io/VSS-SDK/install.html#dependencies-section)
 * ROS (Utilizado por todos os módulos para comunicação);
 * Boost;
 * OpenCV;
