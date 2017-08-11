@@ -2,18 +2,19 @@ A comunicação entre os módulos é feita via [ROS](http://www.ros.org/). A com
 
 # Mensagens
 São utilizadas as seguintes mensagens para a comunicação:
-* Global_Commands
+* **Global_Commands**
   * Utilizada para enviar as velocidades dos motores dos robôs da estratégia para os robôs físicos ou _Simulator_.
-* Global_State
+* **Global_State**
   * Utilizada para enviar o estado do jogo (posição e orientação dos robôs e da bola) do _Vision_ ou _Simulator_ para a estratégia e o _Viewer_.
-* Global_Debug
+* **Global_Debug**
   * Utilizada para enviar informações de _debug_ (como posição desejada e caminho) da estratégia para o _Viewer_.
 
 Cada uma dessas mensagens globais possui outras mensagens, que se iniciam pelas letras 'c', 's' ou 'd' para indicar por qual mensagem global são utilizadas.
 
 # Interface
 A classe interface possui os seguintes métodos:
-* `void createSend(msg_Type *message, std::string nodeName);`
+* `void createS
+end(msg_Type *message, std::string nodeName);`
   * Prepara para enviar uma mensagem, é chamada uma vez.
 * `void send();`
   * Envia a mensagem.
@@ -25,3 +26,20 @@ A classe interface possui os seguintes métodos:
   * Recebe a mensagem.
 
 A classe interface utiliza _templates_ para ser capaz de receber mensagens de diferentes tipos. O tipo de mensagem é definido durante a criação do objeto, por exemplo `Interface <vss_sdk::Global_State> interface;` cria um objeto da classe Interface capaz de enviar ou receber mensagens com o estado do jogo. Deve ser criado um objeto para cada mensagem enviada ou recebida.
+
+# Nós e tópicos
+Para cada modulo é criado um nó do ROS e cada mensagem é enviada/recebida em um tópico.
+
+Nomes dos nós:
+* simulator;
+* viewer;
+* vision;
+* sample.
+
+Nomes dos tópicos:
+* commandsYellow;
+* commandsBlue;
+* state;
+* debugYellow;
+* debugBlue.
+
