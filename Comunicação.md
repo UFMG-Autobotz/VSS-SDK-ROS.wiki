@@ -11,6 +11,13 @@ São utilizadas as seguintes mensagens para a comunicação:
 
 Cada uma dessas mensagens globais possui outras mensagens, que se iniciam pelas letras 'c', 's' ou 'd' para indicar por qual mensagem global são utilizadas.
 
+## Observação
+Algumas variáveis vetoriais possuem tamanho definido (exemplo: `d_Pose[3] step_poses` em _Global_Debug.msg_) enquanto outras não possuem (exemplo: `d_Pose[] poses` em _d_path.msg_).
+
+Para simplificar o código, decidiu-se por utilizar vetores com tamanho definido para todos os vetores cujo tamanho é conhecido (geralmente 3, a quantidade de robôs em cada time). Para esses vetores é possível acessar diretamente cada unidade do vetor por seu índice.
+
+Em vetores cujo tamanho não é definido é preciso adicionar unidades ao vetor utilizando `push_back`.
+
 # Interface
 A classe interface possui os seguintes métodos:
 * `void createS
