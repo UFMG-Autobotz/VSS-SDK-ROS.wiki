@@ -2,17 +2,17 @@ A comunicação entre os módulos é feita via [ROS](http://www.ros.org/). A com
 
 # Mensagens
 São utilizadas as seguintes mensagens para a comunicação:
-* **Global_Commands**
+* **global_commands**
   * Utilizada para enviar as velocidades dos motores dos robôs da estratégia para os robôs físicos ou _Simulator_.
-* **Global_State**
+* **global_state**
   * Utilizada para enviar o estado do jogo (posição e orientação dos robôs e da bola) do _Vision_ ou _Simulator_ para a estratégia e o _Viewer_.
-* **Global_Debug**
+* **global_debug**
   * Utilizada para enviar informações de _debug_ (como posição desejada e caminho) da estratégia para o _Viewer_.
 
 Cada uma dessas mensagens globais possui outras mensagens, que se iniciam pelas letras 'c', 's' ou 'd' para indicar por qual mensagem global são utilizadas.
 
 ## Observação
-Algumas variáveis vetoriais possuem tamanho definido (exemplo: `d_Pose[3] step_poses` em _Global_Debug.msg_) enquanto outras não possuem (exemplo: `d_Pose[] poses` em _d_path.msg_).
+Algumas variáveis vetoriais possuem tamanho definido (exemplo: `d_pose[3] step_poses` em _global_debug.msg_) enquanto outras não possuem (exemplo: `d_pose[] poses` em _d_path.msg_).
 
 Para simplificar o código, decidiu-se por utilizar vetores com tamanho definido para todos os vetores cujo tamanho é conhecido (geralmente 3, a quantidade de robôs em cada time). Para esses vetores é possível acessar diretamente cada unidade do vetor por seu índice.
 
