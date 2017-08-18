@@ -32,7 +32,7 @@ end(msg_Type *message, std::string nodeName);`
 * `void receive();`
   * Recebe a mensagem.
 
-A classe interface utiliza _templates_ para ser capaz de receber mensagens de diferentes tipos. O tipo de mensagem é definido durante a criação do objeto, por exemplo `Interface <vss_sdk::Global_State> interface;` cria um objeto da classe Interface capaz de enviar ou receber mensagens com o estado do jogo. Deve ser criado um objeto para cada mensagem enviada ou recebida.
+A classe interface utiliza _templates_ para ser capaz de receber mensagens de diferentes tipos. O tipo de mensagem é definido durante a criação do objeto, por exemplo `Interface <vss_sdk::global_state> interface;` cria um objeto da classe Interface capaz de enviar ou receber mensagens com o estado do jogo. Deve ser criado um objeto para cada mensagem enviada ou recebida.
 
 # Nós e tópicos
 Para cada modulo é criado um nó do ROS e cada mensagem é enviada/recebida em um tópico.
